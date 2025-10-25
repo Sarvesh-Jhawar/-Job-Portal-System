@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Job Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav>
+        <a href="/jobs" th:href="@{/jobs}">Back to Jobs</a>
+    </nav>
+
+    <div class="container">
+        <h2 th:text="${job.title}">Job Title</h2>
+        <p th:text="${job.description}">Job Description</p>
+        <p><strong>Location:</strong> <span th:text="${job.location}">City</span></p>
+        <p><strong>Salary:</strong> <span th:text="${job.salary}">Amount</span></p>
+    </div>
+</body>
+</html>

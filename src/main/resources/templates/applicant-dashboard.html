@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Applicant Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/main.js}"></script>
+</head>
+<body>
+    <nav>
+        <a href="/jobs" th:href="@{/jobs}">Jobs</a>
+        <a href="/applications" th:href="@{/applications}">My Applications</a>
+        <a href="/logout" th:href="@{/logout}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Welcome, Applicant</h2>
+        <div id="job-list">
+            <div th:each="job : ${jobs}" class="card">
+                <h3 th:text="${job.title}">Job Title</h3>
+                <p th:text="${job.description}">Job Description</p>
+                <button th:onclick="'applyJob(' + ${job.id} + ')'">Apply</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

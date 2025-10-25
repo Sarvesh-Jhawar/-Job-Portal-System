@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Applications</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav>
+        <a href="/applicant-dashboard" th:href="@{/applicant-dashboard}">Dashboard</a>
+        <a href="/logout" th:href="@{/logout}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Application Status</h2>
+        <table border="1" cellpadding="10">
+            <tr>
+                <th>Job Title</th>
+                <th>Status</th>
+            </tr>
+            <tr th:each="app : ${applications}">
+                <td th:text="${app.job.title}">Job Title</td>
+                <td th:text="${app.status}">Pending</td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

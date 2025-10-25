@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employer Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav>
+        <a href="/jobs" th:href="@{/jobs}">My Jobs</a>
+        <a href="/jobs/new" th:href="@{/jobs/new}">Post Job</a>
+        <a href="/logout" th:href="@{/logout}">Logout</a>
+    </nav>
+
+    <div class="container">
+        <h2>Welcome, Employer</h2>
+        <div id="job-list">
+            <div th:each="job : ${jobs}" class="card">
+                <h3 th:text="${job.title}">Job Title</h3>
+                <p th:text="${job.description}">Job Description</p>
+                <a th:href="@{/jobs/edit/{id}(id=${job.id})}">Edit</a> |
+                <a th:href="@{/jobs/delete/{id}(id=${job.id})}">Delete</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
