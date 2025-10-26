@@ -1,8 +1,8 @@
 package com.tech.JobPortal.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -45,7 +45,10 @@ public class UserServiceImpl implements UserService {
     public boolean existsByEmail(String email) {
         return userRepo.findByEmail(email) != null;
     }
-
+      @Override
+    public User findByEmail(String email) {
+        return userRepo.findByEmail(email);
+    }
     // ✅ Implement findByEmailAndPassword
     @Override
     public User findByEmailAndPassword(String email, String rawPassword) {
@@ -58,12 +61,12 @@ public class UserServiceImpl implements UserService {
 
     // Used by Spring Security
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        User user = userRepo.findByUsername(username);
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+        User user = userRepo.findByEmail(email); // use email here
         if (user == null) throw new UsernameNotFoundException("User not found");
 
         return org.springframework.security.core.userdetails.User.builder()
-                .username(user.getUsername())
+                .username(user.getEmail()) // Spring Security will use email as username
                 .password(user.getPassword())
                 .authorities(user.getRole())
                 .build();

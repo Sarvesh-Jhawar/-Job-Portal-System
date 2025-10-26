@@ -49,12 +49,25 @@ public class SecurityConfig {
                 .requestMatchers("/applicant/**").hasAuthority("APPLICANT")
                 .anyRequest().authenticated()
             )
-            .formLogin(form -> form
-                .loginPage("/login")
-                .defaultSuccessUrl("/dashboard", true)
-                .permitAll()
-            )
-            .logout(logout -> logout
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .usernameParameter("email")
+                        .passwordParameter("password")
+                        .successHandler((request, response, authentication) -> {
+                            // Redirect based on role
+                            String role = authentication.getAuthorities().iterator().next().getAuthority();
+                            if (role.equals("APPLICANT")) {
+                                response.sendRedirect("/applicant/dashboard");
+                            } else if (role.equals("EMPLOYER")) {
+                                response.sendRedirect("/employer/dashboard");
+                            } else {
+                                response.sendRedirect("/"); // fallback
+                            }
+                        })
+                        .permitAll()
+                )
+
+                .logout(logout -> logout
                 .logoutSuccessUrl("/login?logout")
                 .permitAll()
             );

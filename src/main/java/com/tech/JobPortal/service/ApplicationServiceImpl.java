@@ -23,6 +23,15 @@ public class ApplicationServiceImpl implements ApplicationService {
 
     @Override
     public Application applyToJob(User user, Job job) {
+        List<Application> existing = appRepo.findAll().stream()
+            .filter(a -> a.getUser().getId().equals(user.getId()) &&
+                         a.getJob().getId().equals(job.getId()))
+            .collect(Collectors.toList());
+
+        if (!existing.isEmpty()) {
+            return existing.get(0); // already applied
+        }
+
         Application app = new Application();
         app.setUser(user);
         app.setJob(job);

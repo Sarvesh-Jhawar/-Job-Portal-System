@@ -21,7 +21,7 @@ public class AuthController {
     @GetMapping("/signup")
     public String showSignupForm(Model model) {
         model.addAttribute("user", new User());
-        return "signup";
+        return "register";
     }
 
     // ✅ Register new user
@@ -29,7 +29,7 @@ public class AuthController {
     public String registerUser(@ModelAttribute User user, Model model) {
         if (userService.existsByEmail(user.getEmail())) {
             model.addAttribute("error", "Email already exists!");
-            return "signup";
+            return "register";  // change here too
         }
 
         userService.saveUser(user);
