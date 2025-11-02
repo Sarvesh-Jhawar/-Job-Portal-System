@@ -19,9 +19,6 @@ A modern, full-stack web application built with Spring Boot that connects job se
 - [Usage](#usage)
 - [Screenshots](#screenshots)
 - [API Endpoints](#api-endpoints)
-- [Future Enhancements](#future-enhancements)
-- [Contributing](#contributing)
-- [License](#license)
 
 ## ✨ Features
 
