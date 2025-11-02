@@ -14,6 +14,8 @@ public class Job {
     private String title;
     private String description;
     private String location;
+    private String company;
+    private String salary;
 
     public Long getId() {
         return id;
@@ -47,6 +49,22 @@ public class Job {
         this.location = location;
     }
 
+    public String getCompany() {
+        return company;
+    }
+
+    public void setCompany(String company) {
+        this.company = company;
+    }
+
+    public String getSalary() {
+        return salary;
+    }
+
+    public void setSalary(String salary) {
+        this.salary = salary;
+    }
+
     public User getPostedBy() {
         return postedBy;
     }
@@ -57,6 +75,4 @@ public class Job {
 
     @ManyToOne
     private User postedBy;
-
-    // getters and setters
 }

@@ -10,16 +10,12 @@ import com.tech.JobPortal.entity.Application;
 import com.tech.JobPortal.entity.Job;
 import com.tech.JobPortal.entity.User;
 import com.tech.JobPortal.repository.ApplicationRepository;
-import com.tech.JobPortal.repository.JobRepository;
 
 @Service
 public class ApplicationServiceImpl implements ApplicationService {
 
     @Autowired
     private ApplicationRepository appRepo;
-
-    @Autowired
-    private JobRepository jobRepo;
 
     @Override
     public Application applyToJob(User user, Job job) {

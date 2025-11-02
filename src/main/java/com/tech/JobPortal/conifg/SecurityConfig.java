@@ -3,7 +3,6 @@ package com.tech.JobPortal.conifg;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -44,7 +43,7 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/signup", "/login", "/", "/jobs").permitAll()
+                .requestMatchers("/signup", "/login", "/", "/jobs", "/job/**").permitAll()
                 .requestMatchers("/employer/**").hasAuthority("EMPLOYER")
                 .requestMatchers("/applicant/**").hasAuthority("APPLICANT")
                 .anyRequest().authenticated()

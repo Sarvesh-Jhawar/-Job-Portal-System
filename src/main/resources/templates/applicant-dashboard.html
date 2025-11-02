@@ -1,77 +1,148 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Applicant Dashboard</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applicant Dashboard - Job Portal</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #f8f9fa;
-        }
-        .job-card {
-            margin-bottom: 20px;
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" th:href="@{/}">Job Portal</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item">
-                    <a class="nav-link" th:href="@{/jobs}">Jobs</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" th:href="@{/applicant/applications}">My Applications</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" th:href="@{/logout}">Logout</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
-
-<div class="container mt-4">
-    <div class="row">
-        <div class="col-md-12">
-            <h2 class="mb-4">Welcome, Applicant</h2>
-            <h4>Available Jobs</h4>
-        </div>
-    </div>
-
-    <div class="row">
-        <div class="col-md-8 offset-md-2">
-            <div class="card job-card" th:each="job : ${jobs}">
-                <div class="card-body">
-                    <h5 class="card-title" th:text="${job.title}">Job Title</h5>
-                    <h6 class="card-subtitle mb-2 text-muted" th:text="${job.company}">Company Name</h6>
-                    <p class="card-text" th:text="${job.location}">Location</p>
-                    <form th:action="@{'/applicant/apply/' + ${job.id}}" method="post" class="d-inline">
-                        <button type="submit" class="btn btn-primary">Apply</button>
-                    </form>
-                    <a th:href="@{/job/{id}(id=${job.id})}" class="btn btn-secondary">View Details</a>
-                </div>
-            </div>
-            <!-- Example Job Card (can be removed when integrated with backend) -->
-            <div class="card job-card">
-                <div class="card-body">
-                    <h5 class="card-title">Software Engineer</h5>
-                    <h6 class="card-subtitle mb-2 text-muted">Tech Corp</h6>
-                    <p class="card-text">New York, NY</p>
-                    <form action="#" method="post" class="d-inline">
-                        <button type="submit" class="btn btn-primary">Apply</button>
-                    </form>
-                    <a href="#" class="btn btn-secondary">View Details</a>
-                </div>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" th:href="@{/}">
+                <i class="fas fa-briefcase me-2"></i>Job Portal
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" th:href="@{/applicant/dashboard}"><i class="fas fa-home me-1"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/applicant/applications}"><i class="fas fa-file-alt me-1"></i>My Applications</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/logout}"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+                    </li>
+                </ul>
             </div>
         </div>
-    </div>
-</div>
+    </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <div class="container mt-5 mb-5">
+        <!-- Success Message -->
+        <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            <span th:text="${success}"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div class="dashboard-header">
+            <div>
+                <h2 class="mb-1">
+                    <i class="fas fa-user-circle text-primary-custom me-2"></i>Welcome, Applicant!
+                </h2>
+                <p class="text-muted mb-0">Browse and apply to jobs that match your skills</p>
+            </div>
+            <a th:href="@{/applicant/applications}" class="btn btn-outline-primary">
+                <i class="fas fa-file-alt me-2"></i>View My Applications
+            </a>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="card shadow-custom mb-4">
+            <div class="card-body">
+                <form th:action="@{/applicant/search}" method="get" class="d-flex gap-2">
+                    <div class="flex-grow-1">
+                        <input type="search" class="form-control form-control-lg" name="keyword" 
+                               placeholder="Search jobs by title, company, or location..." 
+                               th:value="${keyword}">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg px-4">
+                        <i class="fas fa-search me-2"></i>Search
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <h4 class="mb-4">
+            <i class="fas fa-briefcase text-primary-custom me-2"></i>Available Jobs
+        </h4>
+
+        <!-- Jobs List -->
+        <div class="row" th:if="${jobs != null && !jobs.isEmpty()}">
+            <div class="col-12" th:each="job : ${jobs}">
+                <div class="card job-card fade-in">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="flex-grow-1">
+                                <h5 class="card-title mb-1" th:text="${job.title}">Job Title</h5>
+                                <h6 class="card-subtitle mb-2" th:text="${job.company ?: 'Company Name'}">
+                                    Company Name
+                                </h6>
+                            </div>
+                            <span class="badge bg-primary">
+                                <i class="fas fa-briefcase me-1"></i>Full-time
+                            </span>
+                        </div>
+                        
+                        <div class="job-meta mb-3">
+                            <div class="job-meta-item" th:if="${job.location}">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span th:text="${job.location}">Location</span>
+                            </div>
+                            <div class="job-meta-item" th:if="${job.salary}">
+                                <i class="fas fa-dollar-sign"></i>
+                                <span th:text="${job.salary}">Salary</span>
+                            </div>
+                        </div>
+
+                        <p class="card-text text-muted" th:text="${#strings.abbreviate(job.description, 200)}">
+                            Job description...
+                        </p>
+
+                        <div class="d-flex gap-2 mt-3">
+                            <form th:action="@{'/applicant/apply/' + ${job.id}}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane me-2"></i>Apply Now
+                                </button>
+                            </form>
+                            <a th:href="@{/job/{id}(id=${job.id})}" class="btn btn-outline-secondary">
+                                <i class="fas fa-eye me-2"></i>View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="row" th:if="${jobs == null || jobs.isEmpty()}">
+            <div class="col-12">
+                <div class="empty-state">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>No jobs available</h3>
+                    <p class="text-muted" th:if="${keyword}">
+                        No jobs match your search criteria "<span th:text="${keyword}"></span>"
+                    </p>
+                    <p class="text-muted" th:unless="${keyword}">
+                        There are no jobs available at the moment. Check back later!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="mb-0">&copy; 2024 Job Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

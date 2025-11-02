@@ -1,12 +1,18 @@
 package com.tech.JobPortal.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
+import com.tech.JobPortal.entity.Job;
 import com.tech.JobPortal.entity.User;
+import com.tech.JobPortal.service.JobService;
 import com.tech.JobPortal.service.UserService;
 
 import org.springframework.ui.Model;          // ✅ Make sure this is the correct one
@@ -16,6 +22,42 @@ public class AuthController {
 
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private JobService jobService;
+
+    // ✅ Home page
+    @GetMapping("/")
+    public String home(Model model) {
+        List<Job> jobs = jobService.getAllJobs();
+        model.addAttribute("jobs", jobs);
+        return "index";
+    }
+
+    // ✅ Public jobs listing
+    @GetMapping("/jobs")
+    public String jobs(@RequestParam(required = false) String keyword, Model model) {
+        List<Job> jobs;
+        if (keyword != null && !keyword.trim().isEmpty()) {
+            jobs = jobService.searchJobs(keyword.trim());
+            model.addAttribute("keyword", keyword);
+        } else {
+            jobs = jobService.getAllJobs();
+        }
+        model.addAttribute("jobs", jobs);
+        return "job-list";
+    }
+
+    // ✅ Public job details
+    @GetMapping("/job/{id}")
+    public String viewJob(@PathVariable Long id, Model model) {
+        Job job = jobService.getJobById(id);
+        if (job == null) {
+            return "redirect:/jobs";
+        }
+        model.addAttribute("job", job);
+        return "job-details";
+    }
 
     // ✅ Show registration form
     @GetMapping("/signup")
